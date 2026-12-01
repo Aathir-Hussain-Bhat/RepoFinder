@@ -1,4 +1,4 @@
-/* RepoFinder service worker — v1.2.0
+/* RepoFinder service worker — v1.3.1
    Strategy:
    - App shell (same-origin static): cache-first, revalidate in background.
    - Navigations: network-first, fall back to cached shell when offline.
@@ -8,7 +8,7 @@
    - OpenRouter / any other cross-origin POST: network only, never cached.
    - README assets (raw.githubusercontent.com images etc.): stale-while-revalidate.
 */
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.3.1';
 const SHELL_CACHE = `rf-shell-${VERSION}`;
 const API_CACHE = `rf-api-${VERSION}`;
 const ASSET_CACHE = `rf-assets-${VERSION}`;
@@ -16,20 +16,33 @@ const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/icon-192-maskable.png',
-  './assets/icon-512-maskable.png',
-  './assets/favicon-64.png',
-  './assets/creator.jpg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-192-maskable.png',
+  './icon-512-maskable.png',
+  './favicon-64.png',
+  './creator.jpg',
 ];
 const API_CACHE_LIMIT = 60;
 const ASSET_CACHE_LIMIT = 80;
 
 self.addEventListener('install', (event) => {
+  // Precache one-by-one: a missing or renamed file can never fail the whole
+  // install (addAll is atomic), so the shell still caches on partial uploads.
+  const precache = async (cache) => {
+    for (const asset of SHELL_ASSETS) {
+      try {
+        const res = await fetch(asset, { cache: 'reload' });
+        if (res.ok) await cache.put(asset, res);
+        else console.warn('[RF] precache skipped (HTTP ' + res.status + '): ' + asset);
+      } catch (err) {
+        console.warn('[RF] precache skipped: ' + asset + ' — ' + (err && err.message));
+      }
+    }
+  };
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((c) => c.addAll(SHELL_ASSETS))
+      .then(precache)
       .then(() => self.skipWaiting())
   );
 });
