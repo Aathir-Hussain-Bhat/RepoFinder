@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +9,8 @@
 <meta name="color-scheme" content="light dark">
 <title>RepoFinder — Find the code. Understand the project.</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* ============================================================
    RepoFinder design system — warm off-white / charcoal / emerald
@@ -80,13 +81,13 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
 body{
-  margin:0;color:var(--text);
+  margin:0;color:var(--text);overscroll-behavior-y:none;
   font-family:var(--font);font-size:15px;line-height:1.55;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   background:
@@ -943,7 +944,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
         <section class="card settings-group">
           <h2><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>API quota &amp; about</h2>
           <div class="quota-detail" id="quota-detail" style="margin-bottom:14px"></div>
-          <div class="about-line"><span class="k">Application</span><span><b>RepoFinder</b> v1.2.0</span></div>
+          <div class="about-line"><span class="k">Application</span><span><b>RepoFinder</b> v1.2.1</span></div>
           <div class="about-line"><span class="k">Creator</span><span><a href="https://github.com/Aathir-Hussain-Bhat" target="_blank" rel="noopener">Aathir Hussain Bhat</a></span></div>
           <div class="about-line"><span class="k">Category</span><span>Developer tools · open-source discovery</span></div>
           <div class="about-line"><span class="k">Data source</span><span>GitHub REST API (api.github.com) — the only authority for repository data</span></div>
@@ -955,7 +956,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
           <h2><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7.2 7.2 0 0 1 14 0"/></svg>Creator</h2>
           <p class="desc">The person behind RepoFinder — where to find the work and the rest of the network.</p>
           <div class="creator-row">
-            <img class="creator-avatar" src="assets/creator.jpg" alt="Portrait of Aathir Hussain Bhat" width="64" height="64">
+            <img class="creator-avatar" src="creator.jpg" alt="Portrait of Aathir Hussain Bhat" width="64" height="64">
             <div>
               <div class="creator-name">Aathir Hussain Bhat</div>
               <div class="creator-sub">Creator &amp; developer · Find the code. Understand the project.</div>
@@ -3100,7 +3101,7 @@ class ExportManager {
     const saved = await this.store.getAll('saved_repos');
     if (!saved.length) { Toast.show('Nothing to export', 'Save some repositories first.', 'warn'); return; }
     const payload = {
-      app: 'RepoFinder', version: '1.2.0', kind: 'saved-export', exportedAt: new Date().toISOString(),
+      app: 'RepoFinder', version: '1.2.1', kind: 'saved-export', exportedAt: new Date().toISOString(),
       saved_repos: saved,
       collections: await this.store.getAll('collections'),
     };
@@ -3132,7 +3133,7 @@ class ExportManager {
   }
   async exportAllJSON() {
     const payload = {
-      app: 'RepoFinder', version: '1.2.0', kind: 'full-backup', exportedAt: new Date().toISOString(),
+      app: 'RepoFinder', version: '1.2.1', kind: 'full-backup', exportedAt: new Date().toISOString(),
       saved_repos: await this.store.getAll('saved_repos'),
       collections: await this.store.getAll('collections'),
       search_history: await this.store.getAll('search_history'),
@@ -3799,8 +3800,8 @@ const pwa = new PWAController();
 const app = new AppController();
 window.App = app;      // referenced by ranking/caching internals
 window.app = app;
-window.repofinder = { app, github, parser, ranker, ai, store, searchEngine, inspector, savedController, compareEngine, history, exporter, version: '1.2.0' };
+window.repofinder = { app, github, parser, ranker, ai, store, searchEngine, inspector, savedController, compareEngine, history, exporter, version: '1.2.1' };
 app.init();
 </script>
 </body>
-</html>
+   </html>
