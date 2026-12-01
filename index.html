@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="RepoFinder — discover, evaluate, inspect, compare and organize real GitHub repositories. Explainable ranking, hybrid intelligent search, zero-cost and offline-friendly.">
 <meta name="theme-color" content="#0E8F63">
 <meta name="color-scheme" content="light dark">
@@ -116,8 +115,8 @@ svg.i.lg{width:22px;height:22px}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* ---------- topbar ---------- */
 .topbar{
-  position:sticky;top:0;z-index:40;height:var(--topbar-h);
-  display:flex;align-items:center;gap:16px;padding:0 clamp(12px,3vw,24px);
+  position:sticky;top:0;z-index:40;height:calc(var(--topbar-h) + env(safe-area-inset-top));
+  display:flex;align-items:center;gap:16px;padding:env(safe-area-inset-top) clamp(12px,3vw,24px) 0;
   background:var(--glass);
   backdrop-filter:blur(var(--blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--blur)) saturate(160%);
   border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent);
@@ -190,7 +189,7 @@ svg.i.lg{width:22px;height:22px}
 /* ---------- cards ---------- */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm),inset 0 1px 0 var(--hl)}
 /* ---------- main / views ---------- */
-main{max-width:1160px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(14px,3vw,24px) 96px}
+main{max-width:1160px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(14px,3vw,24px) calc(96px + env(safe-area-inset-bottom))}
 .view{display:none}
 .view.active{display:block;animation:viewIn .32s var(--ease-out)}
 @keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -442,11 +441,11 @@ table.compare-table{width:100%;border-collapse:collapse;font-size:13.5px;min-wid
   .insp-panel{inset:3vh auto 3vh 50%;transform:translateX(-50%);width:min(960px,94vw);border-radius:20px;border:1px solid color-mix(in srgb,var(--border) 70%,transparent);box-shadow:var(--shadow-lg),inset 0 1px 0 var(--hl);animation:popIn .34s var(--ease-out)}
   @keyframes popIn{from{transform:translateX(-50%) translateY(24px) scale(.98);opacity:.5}to{transform:translateX(-50%);opacity:1}}
 }
-.insp-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent);background:color-mix(in srgb,var(--surface) 55%,transparent);border-radius:20px 20px 0 0;flex:none}
+.insp-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 18px;border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent);background:color-mix(in srgb,var(--surface) 55%,transparent);border-radius:20px 20px 0 0;flex:none;position:relative}
 .insp-head img{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2)}
-.insp-title{flex:1;min-width:0}
-.insp-title h2{font-size:16.5px;word-break:break-all}
-.insp-title .full{font-size:12.5px;color:var(--text-3);font-family:var(--mono);margin-top:2px}
+.insp-title{flex:1 1 auto;min-width:170px}
+.insp-title h2{font-size:16.5px;overflow-wrap:anywhere}
+.insp-title .full{font-size:12.5px;color:var(--text-3);font-family:var(--mono);margin-top:2px;overflow-wrap:anywhere}
 .insp-actions{display:flex;gap:6px;align-items:center;flex:none}
 .insp-tabs{display:flex;gap:2px;padding:0 14px;border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent);background:color-mix(in srgb,var(--surface) 45%,transparent);overflow-x:auto;flex:none;scrollbar-width:none}
 .insp-tabs::-webkit-scrollbar{display:none}
@@ -588,6 +587,12 @@ table.compare-table{width:100%;border-collapse:collapse;font-size:13.5px;min-wid
   .score-badge{min-width:46px;padding:5px 7px;font-size:14px}
   .repo-foot .btn{padding:6px 10px;font-size:12.5px}
   .insp-head{padding:12px 14px}
+  /* actions drop to their own full-width row; buttons share it evenly,
+     close ✕ pins to the header's top-right corner */
+  .insp-actions{flex:1 1 100%;flex-wrap:wrap}
+  .insp-actions .btn{flex:1 1 auto;justify-content:center;min-width:0}
+  .insp-actions .icon-btn{position:absolute;top:12px;right:12px}
+  .insp-title{padding-right:34px}
   .insp-body{padding:14px}
 }
 @media(max-width:480px){
@@ -944,7 +949,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
         <section class="card settings-group">
           <h2><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>API quota &amp; about</h2>
           <div class="quota-detail" id="quota-detail" style="margin-bottom:14px"></div>
-          <div class="about-line"><span class="k">Application</span><span><b>RepoFinder</b> v1.2.1</span></div>
+          <div class="about-line"><span class="k">Application</span><span><b>RepoFinder</b> v1.3.1</span></div>
           <div class="about-line"><span class="k">Creator</span><span><a href="https://github.com/Aathir-Hussain-Bhat" target="_blank" rel="noopener">Aathir Hussain Bhat</a></span></div>
           <div class="about-line"><span class="k">Category</span><span>Developer tools · open-source discovery</span></div>
           <div class="about-line"><span class="k">Data source</span><span>GitHub REST API (api.github.com) — the only authority for repository data</span></div>
@@ -2139,6 +2144,8 @@ class RepositoryInspector {
     const root = $('#inspector-root');
     root.classList.add('open');
     document.body.style.overflow = 'hidden';
+    // back button closes the inspector first
+    if (location.hash !== '#/inspector') location.hash = '#/inspector';
     $('#insp-avatar').hidden = true;
     $('#insp-name').textContent = fullName.split('/')[1] || fullName;
     $('#insp-fullname').textContent = fullName;
@@ -2160,10 +2167,14 @@ class RepositoryInspector {
   }
   abort() { if (this.state && this.state.controller) this.state.controller.abort(); }
   close() {
+    if (!$('#inspector-root').classList.contains('open')) return;
     this.abort();
     $('#inspector-root').classList.remove('open');
     document.body.style.overflow = '';
     this.state = null;
+    // pop the inspector history entry so Back resumes at the view beneath
+    // (window.history — bare `history` is the app's HistoryController)
+    if (location.hash === '#/inspector') window.history.back();
   }
   _errorMessage(e) {
     if (e instanceof AuthError) return 'GitHub rejected the configured token. Remove it in Settings or fix the token, then retry.';
@@ -3101,7 +3112,7 @@ class ExportManager {
     const saved = await this.store.getAll('saved_repos');
     if (!saved.length) { Toast.show('Nothing to export', 'Save some repositories first.', 'warn'); return; }
     const payload = {
-      app: 'RepoFinder', version: '1.2.1', kind: 'saved-export', exportedAt: new Date().toISOString(),
+      app: 'RepoFinder', version: '1.3.1', kind: 'saved-export', exportedAt: new Date().toISOString(),
       saved_repos: saved,
       collections: await this.store.getAll('collections'),
     };
@@ -3133,7 +3144,7 @@ class ExportManager {
   }
   async exportAllJSON() {
     const payload = {
-      app: 'RepoFinder', version: '1.2.1', kind: 'full-backup', exportedAt: new Date().toISOString(),
+      app: 'RepoFinder', version: '1.3.1', kind: 'full-backup', exportedAt: new Date().toISOString(),
       saved_repos: await this.store.getAll('saved_repos'),
       collections: await this.store.getAll('collections'),
       search_history: await this.store.getAll('search_history'),
@@ -3503,6 +3514,9 @@ class AppController {
     this.prefs = { perPage: 20, historyEnabled: true, cacheEnabled: true };
     this.discover = null;
     this._navLock = false;
+    this.currentView = null;
+    this._scrollMem = {};
+    this._traversing = false;
   }
   async init() {
     await store.open();
@@ -3531,9 +3545,11 @@ class AppController {
     this.renderQuota();
     bus.on('quota', () => this.renderQuota());
     bus.on('saved:changed', () => { if (inspector.state) inspector._setSaveState(); });
-    // initial route
+    // initial route (normalize stale hashes like a leftover '#/inspector')
+    const allowedViews = ['discover', 'saved', 'compare', 'history', 'settings'];
     const view = (location.hash || '#/discover').replace(/^#\//, '') || 'discover';
-    this.navigate(['discover', 'saved', 'compare', 'history', 'settings'].includes(view) ? view : 'discover', true);
+    if (!allowedViews.includes(view)) window.history.replaceState(null, '', '#/discover');
+    this.navigate(allowedViews.includes(view) ? view : 'discover', true);
     pwa.init();
     window.__rfReady = true;
     if (hadToken) Toast.show('Token restored', 'Your remembered GitHub token was loaded from this device.', 'info', 3000);
@@ -3544,20 +3560,35 @@ class AppController {
     for (const a of $$('.topnav a, .mnav button')) {
       a.addEventListener('click', (e) => { e.preventDefault(); go(a.dataset.nav); });
     }
+    // browser / Android back & forward → return to the previous tab or close
+    // the inspector, restoring the scroll position you left behind
+    window.addEventListener('popstate', () => { this._traversing = true; });
     window.addEventListener('hashchange', () => {
       const view = (location.hash.replace(/^#\//, '') || 'discover');
-      if (['discover', 'saved', 'compare', 'history', 'settings'].includes(view)) this.navigate(view, true);
+      if (!['discover', 'saved', 'compare', 'history', 'settings'].includes(view)) return;
+      const restore = this._traversing;
+      this._traversing = false;
+      if ($('#inspector-root').classList.contains('open')) inspector.close();
+      this.navigate(view, true, restore);
     });
     $('#quota-chip').addEventListener('click', () => this.navigate('settings'));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && $('#inspector-root').classList.contains('open')) inspector.close();
+      if (e.key === 'Escape' && $('#inspector-root').classList.contains('open')) { inspector.close(); return; }
+      // "/" focuses the search bar from anywhere
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const t = e.target;
+        const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+        if (!typing) { e.preventDefault(); location.hash = '#/discover'; requestAnimationFrame(() => $('#search-input').focus()); }
+      }
     });
   }
-  navigate(view, fromHash) {
+  navigate(view, fromHash, restore) {
     if (!fromHash) { location.hash = '#/' + view; return; }
+    if (this.currentView && this.currentView !== view) this._scrollMem[this.currentView] = window.scrollY;
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
     $$('.topnav a, .mnav button').forEach(a => a.classList.toggle('active', a.dataset.nav === view));
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: (restore && this._scrollMem && this._scrollMem[view]) || 0 });
+    this.currentView = view;
     if (view === 'saved') savedController.renderSaved();
     if (view === 'compare') compareEngine.render();
     if (view === 'history') history.render();
@@ -3744,6 +3775,12 @@ class PWAController {
   init() {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
       navigator.serviceWorker.register('sw.js').then(reg => {
+        const hadController = !!navigator.serviceWorker.controller;
+        // silent live updates: the new worker skipWaiting+claims, so this
+        // fires only when a genuinely new version takes over an open app
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hadController) Toast.show('App updated', 'RepoFinder is now running the latest version — no reload needed.', 'success', 5000);
+        });
         // detect a waiting worker → prompt user to update
         const announce = () => {
           Toast.show('Update ready', 'A new version of RepoFinder is installed. Reload to activate it.', 'info', 10000);
@@ -3800,8 +3837,8 @@ const pwa = new PWAController();
 const app = new AppController();
 window.App = app;      // referenced by ranking/caching internals
 window.app = app;
-window.repofinder = { app, github, parser, ranker, ai, store, searchEngine, inspector, savedController, compareEngine, history, exporter, version: '1.2.1' };
+window.repofinder = { app, github, parser, ranker, ai, store, searchEngine, inspector, savedController, compareEngine, history, exporter, version: '1.3.1' };
 app.init();
 </script>
 </body>
-   </html>
+</html>
